@@ -1,73 +1,158 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+# ⚡ Starter Realtime + Web Push Template
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### (React + Node.js + Socket.io + MongoDB)
 
-## React Compiler
+A production-ready **starter kit** for building applications with **Realtime updates** and **Web Push Notifications**. Skip the boilerplate and start building your core features immediately.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠 Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Layer | Technology |
+| --- | --- |
+| **Frontend** | React 18, Vite, Material UI (MUI) |
+| **Backend** | Node.js, Express, Socket.io |
+| **Database** | MongoDB (Mongoose) |
+| **Push Service** | Web Push (VAPID) |
+| **Deployment** | Render (API), Vercel (Frontend) |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## ✨ Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* ✅ **Realtime (Socket.io):** Live connection status, Ping/Pong connectivity tests, and broadcast events.
+* ✅ **Web Push Notifications:** full Service Worker integration, Subscribe/Unsubscribe flow, and automatic cleanup of invalid subscriptions (`404/410 Gone`).
+* ✅ **Production Ready:** Pre-configured CORS, environment variables, and deployment scripts for Render and Vercel.
+* ✅ **Developer Experience:** Clean folder structure, TypeScript support, and GitHub Actions CI.
+
+---
+
+## 🧩 Use Cases
+
+This template is perfect for:
+
+* **Queue Systems:** Restaurant/Clinic/Kiosk status updates.
+* **Kitchen Display Systems (KDS):** Realtime order management.
+* **Admin Dashboards:** Broadcast announcements or system alerts.
+* **Event-Driven Apps:** Realtime analytics and notification-heavy platforms.
+
+---
+
+## 🗂 Repository Structure
+
+```text
+starter-realtime-push/
+├── backend/
+│   ├── src/
+│   │   ├── config/          # DB & Env configs
+│   │   ├── models/          # Mongoose models
+│   │   ├── routes/          # API endpoints
+│   │   ├── services/        # Push notification logic
+│   │   └── socket/          # Socket.io handlers
+│   └── render.yaml          # Render blueprint
+├── frontend/
+│   ├── public/sw.js         # Service Worker for Push
+│   ├── src/
+│   │   ├── api/             # Axios clients
+│   │   ├── pages/           # Socket & Push demo pages
+│   │   └── utils/           # VAPID & Helper functions
+└── .github/workflows/       # CI/CD pipelines
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚀 Local Development
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone & Install
+
+```bash
+git clone https://github.com/<yourname>/<repo>.git
+cd <repo>
+
 ```
+
+### 2. Backend Setup
+
+1. Navigate to `backend` and install dependencies: `npm install`
+2. Create `.env` file from `.env.example`.
+3. **Generate VAPID Keys:**
+```bash
+node -e "const webpush=require('web-push'); console.log(webpush.generateVAPIDKeys())"
+
+```
+
+
+4. Update your `.env`:
+```env
+PORT=4000
+MONGODB_URI=mongodb://127.0.0.1:27017/starter
+CORS_ORIGINS=http://localhost:5173
+VAPID_PUBLIC_KEY=YOUR_PUBLIC_KEY
+VAPID_PRIVATE_KEY=YOUR_PRIVATE_KEY
+VAPID_SUBJECT=mailto:you@example.com
+
+```
+
+
+5. Start dev server: `npm run dev`
+
+### 3. Frontend Setup
+
+1. Navigate to `frontend` and install: `npm install`
+2. Update `.env`:
+```env
+VITE_API_URL=http://localhost:4000
+VITE_SOCKET_URL=http://localhost:4000
+
+```
+
+
+3. Start app: `npm run dev`
+
+---
+
+## 🌍 Production Deployment
+
+### **Step 1: Backend (Render)**
+
+* **Build Command:** `npm install && npm run build`
+* **Start Command:** `npm run start`
+* **Env Vars:** Add all keys from your `.env` to Render Dashboard.
+
+### **Step 2: Frontend (Vercel)**
+
+* **Root Directory:** `frontend`
+* **Env Vars:** Set `VITE_API_URL` and `VITE_SOCKET_URL` to your Render backend URL.
+
+> [!IMPORTANT]
+> **CORS Policy:** หลังจาก Deploy Frontend แล้ว อย่าลืมกลับไปแก้ไข `CORS_ORIGINS` ใน Backend ให้เป็น URL ของ Vercel (e.g., `https://your-app.vercel.app`) และสั่ง Redeploy ครับ
+
+---
+
+## 🛠 Troubleshooting
+
+| Issue | Potential Solution |
+| --- | --- |
+| **CORS Error** | Ensure `CORS_ORIGINS` in Backend matches your Frontend URL exactly (No trailing slash). |
+| **Push Subscribe Error** | If you changed VAPID keys, you must **Unsubscribe** or clear site data before re-subscribing. |
+| **Socket Not Connecting** | Check if the backend is on a "Free Plan" (Render); it might be sleeping. Wait 30s for a cold start. |
+
+---
+
+## 🔐 Security Recommendations
+
+1. **Auth:** Implement JWT or Session-based authentication for the `/api/push/send` endpoint.
+2. **Validation:** Use **Zod** or **Joi** to validate incoming request bodies.
+3. **Rate Limiting:** Add `express-rate-limit` to prevent spamming notifications.
+
+---
+
+## 📌 License
+
+MIT License — Feel free to use this for your personal or commercial projects!
+
+---
