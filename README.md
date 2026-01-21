@@ -128,9 +128,6 @@ VITE_SOCKET_URL=http://localhost:4000
 * **Root Directory:** `frontend`
 * **Env Vars:** Set `VITE_API_URL` and `VITE_SOCKET_URL` to your Render backend URL.
 
-> [!IMPORTANT]
-> **CORS Policy:** หลังจาก Deploy Frontend แล้ว อย่าลืมกลับไปแก้ไข `CORS_ORIGINS` ใน Backend ให้เป็น URL ของ Vercel (e.g., `https://your-app.vercel.app`) และสั่ง Redeploy ครับ
-
 ---
 
 ## 🛠 Troubleshooting
